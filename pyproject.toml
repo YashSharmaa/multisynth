@@ -1,0 +1,85 @@
+[build-system]
+requires = ["hatchling>=1.21.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "multisynth"
+version = "0.1.0"
+description = "Symbolic synthesis for LTLf specifications with multiple competing goals—find maximal realizable property sets in one pass."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "MultiSynth Contributors" }
+]
+keywords = [
+    "ltlf",
+    "synthesis",
+    "temporal-logic",
+    "formal-methods",
+    "bdd",
+    "reactive-synthesis",
+    "game-theory",
+    "automata"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = [
+    "dd>=0.6.0",
+    "networkx>=3.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "mypy>=1.0.0",
+    "ruff>=0.1.0",
+]
+cudd = [
+    "dd[cudd]>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/multisynth/multisynth"
+Documentation = "https://github.com/multisynth/multisynth#readme"
+Repository = "https://github.com/multisynth/multisynth"
+Issues = "https://github.com/multisynth/multisynth/issues"
+
+[project.scripts]
+multisynth = "multisynth.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["multisynth"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+strict = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
